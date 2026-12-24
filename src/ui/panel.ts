@@ -111,11 +111,10 @@ export function mountPanel(engine: Engine, env: PanelEnv) {
   const toggle = el('input');
   toggle.type = 'checkbox';
   toggle.setAttribute('role', 'switch');
-  toggle.setAttribute('aria-label', 'Auto-unblock after 72 hours off both lists');
   const zone = div(
     'zone',
-    div('line', div('', 'Clankwall + Levels', sync), refresh),
-    el('label', 'line toggle', 'Auto-unblock after 72 hours', toggle),
+    div('line', div('', 'Blocklist', sync), refresh),
+    el('label', 'line toggle', 'Unblock after 72 hours off the list', toggle),
   );
 
   function section(name: string, ...nodes: HTMLElement[]) {
@@ -308,7 +307,7 @@ export function mountPanel(engine: Engine, env: PanelEnv) {
       v.roleMessage ||
       (s?.error
         ? s.stale
-          ? 'Waiting for both lists. Retrying automatically.'
+          ? 'Waiting for the blocklist. Retrying automatically.'
           : 'Refresh failed. Retrying automatically.'
         : '') ||
       (status === 'Waiting' && s?.wait ? `Resuming in ${fmtDuration(s.wait)}.` : '');
@@ -352,7 +351,7 @@ export function mountPanel(engine: Engine, env: PanelEnv) {
     sync.textContent =
       s.updated && s.accounts
         ? `${number(s.accounts)} accounts · Updated ${age(v.now - s.updated)}`
-        : 'Waiting for both lists';
+        : 'Waiting for the blocklist';
     refresh.disabled = !writable || v.manualRefresh;
     toggle.checked = s.settings.autoRemoval;
     toggle.disabled = !writable;
