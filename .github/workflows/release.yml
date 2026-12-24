@@ -1,0 +1,86 @@
+name: Check and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check
+      - name: Verify release tag and files
+        if: github.ref_type == 'tag'
+        env:
+          PROTECTED: ${{ github.ref_protected }}
+        run: |
+          set -euo pipefail
+          test "$PROTECTED" = true
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          git merge-base --is-ancestor HEAD origin/main
+          cd dist
+          sha256sum clankwall.meta.js clankwall.user.js > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag'
+        with:
+          name: clankwall
+          if-no-files-found: error
+          path: |
+            dist/clankwall.meta.js
+            dist/clankwall.user.js
+            dist/SHA256SUMS
+
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.ref_protected && github.repository == 'MaksimPeterburgskiy/clankwall'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: clankwall-release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: clankwall
+      - name: Verify version and draft assets before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum --check SHA256SUMS
+          for file in clankwall.meta.js clankwall.user.js; do
+            test "$(awk '$2=="@version" {print "v"$3}' "$file")" = "$tag"
+          done
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' > versions
+          python3 - "$tag" <<'PY'
+          import re, sys
+          def version(tag):
+              return tuple(map(int, tag[1:].split('.')))
+          for old in open('versions').read().splitlines():
+              if re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', old) and version(old) >= version(sys.argv[1]):
+                  sys.exit(f'Release must be newer than {old}')
+          PY
+          gh release create "$tag" --draft --verify-tag --title "Clankwall $tag" --generate-notes \
+            clankwall.meta.js clankwall.user.js SHA256SUMS
+          gh release download "$tag" --dir draft
+          for file in clankwall.meta.js clankwall.user.js SHA256SUMS; do
+            cmp "$file" "draft/$file"
+          done
+          gh release edit "$tag" --draft=false --latest

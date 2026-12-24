@@ -1,0 +1,21 @@
+{
+  "name": "clankwall",
+  "version": "0.3.0",
+  "description": "Tampermonkey userscript that syncs X blocks with Clankwall and confirmed Levels accounts.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "node scripts/build.mjs",
+    "check": "pnpm run typecheck && node scripts/build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  }
+}
