@@ -8,9 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
 const out = resolve(root, 'dist');
 const base = 'https://github.com/MaksimPeterburgskiy/clankwall/releases/latest/download/clankwall';
-const readme = await readFile(resolve(root, 'README.md'), 'utf8');
-const notice = readme.match(/```text\n(MIT License[\s\S]+?)\n```/)?.[1];
-assert(notice?.includes('OnBloque') && notice.includes('Tabler Icons'), 'Missing MIT notices');
+const license = (await readFile(resolve(root, 'LICENSE'), 'utf8')).trimEnd();
 assert.match(pkg.version, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
 
 const METADATA = [
@@ -51,7 +49,7 @@ async function bundle() {
     format: 'iife',
     platform: 'browser',
     target: ['es2022'],
-    legalComments: 'none',
+    legalComments: 'inline',
     charset: 'utf8',
     write: false,
   });
@@ -64,7 +62,7 @@ async function bundle() {
   const script =
     meta +
     '\n' +
-    notice
+    license
       .split('\n')
       .map((line) => `// ${line}`.trimEnd())
       .join('\n') +
@@ -91,13 +89,9 @@ if (process.argv.includes('--check')) {
   assert.deepEqual(values('connect'), ['clankwall.vogel.dev', 'blockedforaireply.com']);
   assert.deepEqual(values('match'), ['https://x.com/*']);
   assert.doesNotMatch(meta, /^\/\/ @(require|resource|include|installURL)\b/m);
-  for (const [field, suffix] of [
-    ['updateURL', 'meta'],
-    ['downloadURL', 'user'],
-  ]) {
-    const url = `${base}.${suffix}.js`;
-    assert.deepEqual(values(field), [url]);
-    assert(readme.includes(`(${url})`), `Check the ${field} link in the README`);
-  }
+  assert.deepEqual(values('updateURL'), [`${base}.meta.js`]);
+  assert.deepEqual(values('downloadURL'), [`${base}.user.js`]);
+  const readme = await readFile(resolve(root, 'README.md'), 'utf8');
+  assert(readme.includes(`(${base}.user.js)`), 'Check the install link in the README');
 }
 console.log(`Built Clankwall ${pkg.version} in dist/`);
