@@ -1,12 +1,9 @@
-/** X web requests follow OnBloque’s src/infra/xClient.ts (MIT).
- * These endpoints are undocumented. Stop on unrecognized responses.
- */
 import { RATES } from '../config.ts';
 import { HANDLE_RE, isNumericId } from '../util/ids.ts';
 import type { Clock } from '../util/time.ts';
 
 const X_ORIGIN = 'https://x.com';
-/** The x.com web client's public bearer token (same value in OnBloque and other clients). */
+/** The x.com web client's public bearer token. */
 const X_WEB_BEARER =
   'Bearer AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA';
 
