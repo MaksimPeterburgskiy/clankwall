@@ -1,4 +1,4 @@
-// Tabler Icons (MIT). See the notices in the README and userscript.
+/*! Copyright (c) 2020-2026 Paweł Kuna */
 const paths = {
   'shield-check':
     'M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06 M15 19l2 2l4 -4',
