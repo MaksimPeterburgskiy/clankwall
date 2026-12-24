@@ -8,12 +8,12 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that automatically bl
 [**Install Clankwall**](https://github.com/MaksimPeterburgskiy/clankwall/releases/latest/download/clankwall.user.js) · Use at your own risk.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/9cda750c-61b1-4a75-b424-c98959f2b8e4">
-  <img src="https://github.com/user-attachments/assets/9e2e548f-0f92-4221-8002-b58957807610" width="360" alt="Clankwall starts paused. Choose Start blocking to begin.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1abb3100-ce3a-4e3f-ae28-7592def6de3c">
+  <img src="https://github.com/user-attachments/assets/8e174c78-f8e0-4891-8536-9f8481ce91db" width="360" alt="Clankwall starts paused. Choose Start blocking to begin.">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/6a017e41-6775-4516-9610-20c040aac216">
-  <img src="https://github.com/user-attachments/assets/e8e0ae31-a0db-43b2-b334-9dd6a5a31e38" width="360" alt="Clankwall running on X with blocked and queued counts, catch-up progress and a Pause button.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e36999c8-e45b-421b-9301-e8c73fadec0b">
+  <img src="https://github.com/user-attachments/assets/1d7d2671-5c3c-47a8-b159-dd025f433c2b" width="360" alt="Clankwall running on X with blocked and queued counts, catch-up progress and a Pause button.">
 </picture>
 
 Clankwall refreshes both lists every six hours and updates automatically through Tampermonkey.

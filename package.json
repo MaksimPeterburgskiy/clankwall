@@ -1,7 +1,7 @@
 {
   "name": "clankwall",
-  "version": "0.3.0",
-  "description": "Tampermonkey userscript that syncs X blocks with Clankwall and confirmed Levels accounts.",
+  "version": "0.3.1",
+  "description": "Automatically block spam accounts on X using a regularly updated blocklist.",
   "private": true,
   "license": "MIT",
   "type": "module",

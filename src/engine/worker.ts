@@ -827,7 +827,7 @@ export class Engine {
     return this.command(async (d, now) => {
       if (d.sched.phase !== 'setup' || d.sched.stop || d.intent)
         return { ok: false, message: 'Cannot start right now.' };
-      if (!d.feed.accepted?.levels || isStale(d, now)) return { ok: false, message: 'Refresh both lists first.' };
+      if (!d.feed.accepted?.levels || isStale(d, now)) return { ok: false, message: 'Refresh the blocklist first.' };
       const ids = queuedBlocks(d, ctxOf(d), false);
       await this.startJob(d, now, 'initial', ids);
       d.meta.settings.enabled = true;
